@@ -1,6 +1,19 @@
 # CPSC2720 Major Project: Text Based Adventure Game
 Last Updated: 2025-10-10 by Nicole Wilson [n.wilson@uleth.ca]
 
+## Design Phase:
+### James Baes
+* ct
+
+### Hayden Davac
+* ct
+
+### Talal Habib
+* ct
+
+### Benjamin Noel
+* ct
+
 Notes:
 
 * The Makefile and .gitlab-ci.yml files are set up to run on Ubuntu.
