@@ -3,7 +3,7 @@ Last Updated: 2025-10-10 by Nicole Wilson [n.wilson@uleth.ca]
 
 ## Design Phase:
 ### James Baes
-* ct
+* Worked with Benjamin to create the Class Diagram for game World. (Types of rooms, and their atrributes, methods and descriptions)
 
 ### Hayden Davac
 * ct
@@ -12,7 +12,7 @@ Last Updated: 2025-10-10 by Nicole Wilson [n.wilson@uleth.ca]
 * ct
 
 ### Benjamin Noel
-* ct
+* Worked with James to create the Class Diagram for game World. (Types of rooms, and their atrributes, methods and descriptions)
 
 Notes:
 
