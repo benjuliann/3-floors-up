@@ -6,7 +6,8 @@ Last Updated: 2025-10-10 by Nicole Wilson [n.wilson@uleth.ca]
 * Worked with Benjamin to create the Class Diagram for game World. (Types of rooms, and their atrributes, methods and descriptions)
 
 ### Hayden Davac
-* ct
+* Implemented the game World: Room, Hall, DarkRoom and ArenaRoom.
+* Implemented Items: Item, Inventory, Key, Torch, Weapon, Potion and DamageType.
 
 ### Talal Habib
 * ct
