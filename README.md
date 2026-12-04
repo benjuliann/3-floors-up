@@ -3,7 +3,10 @@ Last Updated: 2025-10-10 by Nicole Wilson [n.wilson@uleth.ca]
 
 ## Design Phase:
 ### James Baes
-* Worked with Benjamin to create the Class Diagram for game World. (Types of rooms, and their atrributes, methods and descriptions)
+* Worked with Benjamin to create the Class Diagram for game World. (Types of rooms, and their atrributes, methods and descriptions).
+* Built the Item and Characters class diagrams and worked out how the rooms, items and characters fit together.
+* Planned the main methods for each class and made sure the design followed SOLID.
+* Cleaned up and fixed parts of the diagrams so everything matched and made sense.
 
 ### Hayden Davac
 * ct
