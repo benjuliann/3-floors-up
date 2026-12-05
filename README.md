@@ -24,6 +24,19 @@ Last Updated: 2025-10-10 by Nicole Wilson [n.wilson@uleth.ca]
 * Drew the world layout sketch (rooms, NPCs, duelists, item placement), used to connect the classes in overview diagram.
 * Wrote World and Commands descriptions in the Design document
 
+## Basic Implementation Phase:
+### James Baes
+* c
+
+### Hayden Davac
+* Implemented the game World: Room, Hall, DarkRoom and ArenaRoom.
+* Implemented Items: Item, Inventory, Key, Torch, Weapon, Potion and DamageType.
+
+### Talal Habib
+* c
+
+### Benjamin Noel
+* c
 
 Notes:
 
