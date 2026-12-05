@@ -26,6 +26,7 @@ Last Updated: 2025-10-10 by Nicole Wilson [n.wilson@uleth.ca]
 
 ## Basic Implementation Phase:
 ### James Baes
+* Implemented Commands: Use and Inventory.
 * c
 
 ### Hayden Davac
@@ -33,10 +34,12 @@ Last Updated: 2025-10-10 by Nicole Wilson [n.wilson@uleth.ca]
 * Implemented Items: Item, Inventory, Key, Torch, Weapon, Potion and DamageType.
 
 ### Talal Habib
-* c
+* Implemented Items: Item, Inventory, Key, Torch, Weapon, Potion and DamageType.
 
 ### Benjamin Noel
-* c
+* Added the Command base class, CommandParser.
+* Implemented Commands: Move, Look, Take, Drop, Help
+* Created the Game class (game loop) and adjusted main.cpp
 
 Notes:
 
