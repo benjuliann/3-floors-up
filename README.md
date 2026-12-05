@@ -3,17 +3,27 @@ Last Updated: 2025-10-10 by Nicole Wilson [n.wilson@uleth.ca]
 
 ## Design Phase:
 ### James Baes
-* Worked with Benjamin to create the Class Diagram for game World. (Types of rooms, and their atrributes, methods and descriptions)
+* Worked with Benjamin to create the Class Diagram for game World. (Types of rooms, and their attributes, methods and descriptions).
+* Refined the Item and Character class diagrams, built the Commands class diagrams and worked out how the rooms, items, characters, and commands fit together.
+* Planned the main methods for each class and made sure the design followed SOLID.
+* Cleaned up and fixed parts of the diagrams so everything matched and made sense.
+* Made the overview diagram showing how all the classes connect across the World, Items, Characters and Commands sections.
+* Mapped out ownership and dependencies between groups so the whole design reads as one system.
 
 ### Hayden Davac
-* Implemented the game World: Room, Hall, DarkRoom and ArenaRoom.
-* Implemented Items: Item, Inventory, Key, Torch, Weapon, Potion and DamageType.
+* Reviewed the Character and Commands class diagrams for inconsistencies.
+* Wrote the Character descriptions in the Design document.
 
 ### Talal Habib
-* ct
+* Created the initial Item and Character class diagrams, later adjusted by James to fit the overall system.
+* Wrote the Item descriptions in the Design document.
 
 ### Benjamin Noel
-* Worked with James to create the Class Diagram for game World. (Types of rooms, and their atrributes, methods and descriptions)
+* Created the initial World class diagrams (Room and its subclasses), later adjusted by James to fit the overall system.
+* Worked with James to create the Class Diagram for game World. (Types of rooms, and their attributes, methods and descriptions)
+* Drew the world layout sketch (rooms, NPCs, duelists, item placement), used to connect the classes in overview diagram.
+* Wrote World and Commands descriptions in the Design document
+
 
 Notes:
 
