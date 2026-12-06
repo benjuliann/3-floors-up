@@ -26,8 +26,9 @@ Last Updated: 2025-10-10 by Nicole Wilson [n.wilson@uleth.ca]
 
 ## Basic Implementation Phase:
 ### James Baes
-* Implemented Commands: Use and Inventory.
-* c
+* Implemented the Use and ViewInventory commands and the Torch, so the player can light the dark Armory and find the hammer
+* Fixed the broken Inventory header and DarkRoom lighting so the full build works
+* Cleaned up style and static-analysis errors so the pipeline passes
 
 ### Hayden Davac
 * Implemented the game World: Room, Hall, DarkRoom and ArenaRoom.
