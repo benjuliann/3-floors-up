@@ -40,7 +40,7 @@ class Item {
    * @param player The player using the item
    * @param room The room the player is in
    */
-  virtual void use(Player& player, Room& room) = 0;
+  virtual void use(Player& player, Room& room) = 0;  // NOLINT
 
  private:
   std::string name;

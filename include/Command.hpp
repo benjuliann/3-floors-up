@@ -27,7 +27,7 @@ class Command {
    * @param game the game being played.
    * @param args the words typed after the verb.
    */
-  virtual void execute(Game& game, const std::vector<std::string>& args) = 0;
+  virtual void execute(Game& game, const std::vector<std::string>& args) = 0;  // NOLINT
 
   /**
    * @brief Checks whether the command can be used during a duel.
