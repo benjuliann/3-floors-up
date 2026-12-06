@@ -25,12 +25,11 @@ std::unique_ptr<Item> Inventory::remove(const std::string& name) {
 }
 
 Item* Inventory::find(const std::string& name) const {
-  for (const auto& item : items) {
-    if (item->getName() == name) {
-      return item.get();
-    }
-  }
-  return nullptr;
+  auto it = std::find_if(items.begin(), items.end(),
+                         [&name](const std::unique_ptr<Item>& item) {
+                           return item->getName() == name;
+                         });
+  return it == items.end() ? nullptr : it->get();
 }
 
 bool Inventory::has(const std::string& name) const {

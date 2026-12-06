@@ -47,7 +47,7 @@ class Room {
    * @brief Called when the player enters the room.
    * @param player The player entering
    */
-  virtual void onEnter(Player& player);
+  virtual void onEnter(Player& player);  // NOLINT
 
   /**
    * @brief Tries to light the room.

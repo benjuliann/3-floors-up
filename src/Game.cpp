@@ -20,6 +20,8 @@
 #include "QuitCommand.hpp"
 #include "Room.hpp"
 #include "TakeCommand.hpp"
+#include "ViewInventory.hpp"
+#include "Use.hpp"
 #include "Torch.hpp"
 #include "Weapon.hpp"
 
@@ -75,8 +77,12 @@ void Game::registerCommands() {
                          [] { return std::make_unique<TakeCommand>(); });
   parser.registerCommand("drop",
                          [] { return std::make_unique<DropCommand>(); });
-  // TODO(James): register "use" (UseCommand) and "inventory"/"inv"
-  // (InventoryCommand) here.
+
+  parser.registerCommand("use", [] { return std::make_unique<Use>(); });
+  auto inventory = [] { return std::make_unique<ViewInventory>(); };
+  parser.registerCommand("inventory", inventory);
+  parser.registerCommand("inv", inventory);
+  parser.registerCommand("i", inventory);
   parser.registerCommand("help",
                          [] { return std::make_unique<HelpCommand>(); });
   parser.registerCommand("quit",
