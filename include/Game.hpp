@@ -37,6 +37,11 @@ class Game {
   Game& operator=(const Game&) = delete;
 
   /**
+   * @brief Prints the title and story, then wait for the player to press Enter.
+   */
+  void showIntro();
+
+  /**
    * @brief Main loop: reads a line, parses it, runs the command and
    * counts the move until the game ends.
    */

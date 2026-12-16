@@ -42,6 +42,19 @@ Last Updated: 2025-10-10 by Nicole Wilson [n.wilson@uleth.ca]
 * Implemented Commands: Move, Look, Take, Drop, Help
 * Created the Game class (game loop) and adjusted main.cpp
 
+## Full Implementation Phase:
+### James Baes
+* c
+
+### Hayden Davac
+* c
+
+### Talal Habib
+* c
+
+### Benjamin Noel
+* Added intro screen to Game class
+
 Notes:
 
 * The Makefile and .gitlab-ci.yml files are set up to run on Ubuntu.

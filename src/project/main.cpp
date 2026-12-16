@@ -4,6 +4,7 @@
 
 int main() {
   Game game(std::cin, std::cout);
+  game.showIntro();
   game.run();
   return 0;
 }

@@ -89,8 +89,28 @@ void Game::registerCommands() {
                          [] { return std::make_unique<QuitCommand>(); });
 }
 
+void Game::showIntro() {
+  out << R"ART(
+  ____    ______ _      ____   ____  _____   _____   _    _ _____
+ |___ \  |  ____| |    / __ \ / __ \|  __ \ / ____| | |  | |  __ \
+   __) | | |__  | |   | |  | | |  | | |__) | (___   | |  | | |__) |
+  |__ <  |  __| | |   | |  | | |  | |  _  / \___ \  | |  | |  ___/
+  ___) | | |    | |___| |__| | |__| | | \ \ ____) | | |__| | |
+ |____/  |_|    |______\____/ \____/|_|  \_\_____/   \____/|_|
+
+)ART"
+      << "Three duelists have seized the tower, and the kingdom is falling.\n"
+      << "An old man presses a sword and a worn necklace into your hands.\n"
+      << "\"For luck,\" he says. \"Defeat all three, and save us.\"\n\n"
+      << "Press Enter to continue...";
+
+  std::string ignored;
+  std::getline(in, ignored);
+  out << "\n";
+}
+
 void Game::run() {
-  out << "THREE FLOORS UP! Type 'help' for commands.\n\n"
+  out << "Type 'help' for commands.\n\n"
       << player.getCurrentRoom()->describe() << "\n";
 
   std::string line;
