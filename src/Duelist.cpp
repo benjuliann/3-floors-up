@@ -1,5 +1,7 @@
 #include "Duelist.hpp"
 
+#include <string>
+
 Duelist::Duelist(const std::string& name, const std::string& description,
                  int hp, int damage, DamageType weakness)
     : NPC(name, description), hp(hp), damage(damage), weakness(weakness) {}
@@ -20,3 +22,5 @@ void Duelist::takeDamage(int amount, DamageType type) {
 }
 
 bool Duelist::isDefeated() const { return hp <= 0; }
+
+int Duelist::getHp() const { return hp; }

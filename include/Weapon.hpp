@@ -27,9 +27,9 @@ class Weapon : public Item {
          DamageType type);
 
   /**
-   * @brief Uses the weapon. Does nothing until combat exists.
-   * @param player The player using the weapon
-   * @param room The room the player is in
+   * @brief Equips the weapon, so the player attacks with it in duels.
+   * @param player The player equipping it
+   * @param room Unused
    */
   void use(Player& player, Room& room) override;
 

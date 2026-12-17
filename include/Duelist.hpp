@@ -14,6 +14,7 @@ class Duelist : public NPC, public Combatant {
   void attack(Combatant& target) override;
   void takeDamage(int amount, DamageType type) override;
   bool isDefeated() const override;
+  int getHp() const;
 
  private:
   int hp;
