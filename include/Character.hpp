@@ -1,5 +1,5 @@
-#ifndef CHARACTER_H
-#define CHARACTER_H
+#ifndef CHARACTER_HPP_INCLUDED
+#define CHARACTER_HPP_INCLUDED
 
 #include <string>
 
@@ -16,4 +16,4 @@ class Character {
   std::string description;
 };
 
-#endif
+#endif  // CHARACTER_HPP_INCLUDED

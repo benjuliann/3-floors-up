@@ -15,7 +15,7 @@ std::string Villager::talk(Player& player) {
       reply += "\n" + getName() + " wants to give you the " + gift->getName() +
                ", but your hands are full. Drop something and come back.";
     } else {
-      std::string giftName = gift->getName();  
+      std::string giftName = gift->getName();
       inventory.add(std::move(gift));
       reply += "\n" + getName() + " hands you the " + giftName + ".";
     }

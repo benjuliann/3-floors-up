@@ -1,5 +1,5 @@
-#ifndef VILLAGER_H
-#define VILLAGER_H
+#ifndef VILLAGER_HPP_INCLUDED
+#define VILLAGER_HPP_INCLUDED
 
 #include <memory>
 #include <string>
@@ -17,4 +17,4 @@ class Villager : public NPC {
   std::unique_ptr<Item> gift;
 };
 
-#endif
+#endif  // VILLAGER_HPP_INCLUDED

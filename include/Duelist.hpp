@@ -1,5 +1,5 @@
-#ifndef DUELIST_H
-#define DUELIST_H
+#ifndef DUELIST_HPP_INCLUDED
+#define DUELIST_HPP_INCLUDED
 
 #include <string>
 #include "NPC.hpp"
@@ -21,4 +21,4 @@ class Duelist : public NPC, public Combatant {
   DamageType weakness;
 };
 
-#endif
+#endif  // DUELIST_HPP_INCLUDED

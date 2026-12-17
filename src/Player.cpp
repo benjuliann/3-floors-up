@@ -7,7 +7,7 @@
 
 namespace {
 const int FIST_DAMAGE = 1;
-}  
+}
 
 Player::Player(const std::string& name, const std::string& description,
                int maxHp)
