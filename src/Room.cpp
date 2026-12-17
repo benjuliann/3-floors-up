@@ -1,9 +1,21 @@
 #include "Room.hpp"
 
 #include <algorithm>
+#include <cctype>
 #include <memory>
 #include <string>
 #include <utility>
+
+namespace {
+/** @return true if a and b match, ignoring upper/lower case */
+bool sameIgnoringCase(const std::string& a, const std::string& b) {
+  return a.size() == b.size() &&
+         std::equal(a.begin(), a.end(), b.begin(), [](char x, char y) {
+           return std::tolower(static_cast<unsigned char>(x)) ==
+                  std::tolower(static_cast<unsigned char>(y));
+         });
+}
+}  // namespace
 
 Room::Room(const std::string& name, const std::string& description)
     : name(name), description(description), locked(false) {}
@@ -71,7 +83,7 @@ void Room::addNpc(std::unique_ptr<NPC> npc) {
 NPC* Room::findNpc(const std::string& name) const {
   auto found = std::find_if(npcs.begin(), npcs.end(),
                             [&name](const std::unique_ptr<NPC>& npc) {
-                              return npc->getName() == name;
+                              return sameIgnoringCase(npc->getName(), name);
                             });
   return found == npcs.end() ? nullptr : found->get();
 }
