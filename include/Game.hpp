@@ -101,7 +101,7 @@ class Game {
   Room* summit = nullptr;
   Player player;
   CommandParser parser;
-  std::unique_ptr<Duel> duel;
+  std::unique_ptr<Duel> activeDuel;
   Duelist* opponent = nullptr;
   int moves = 0;
   bool running = true;

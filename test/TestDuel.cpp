@@ -30,45 +30,55 @@ TEST(TestDuel, newDuelIsNotOver) {
   StubFighter foe(10, 2);
   Duel duel(player, foe);
   EXPECT_FALSE(duel.isOver());
-  EXPECT_FALSE(duel.challengerWon());
+  EXPECT_FALSE(duel.playerWon());
 }
 
-TEST(TestDuel, roundTradesBlows) {
+TEST(TestDuel, playerAttackHitsOpponentOnly) {
   StubFighter player(10, 3);
   StubFighter foe(10, 2);
   Duel duel(player, foe);
-  duel.playRound();
+  duel.playerAttack();
   EXPECT_EQ(foe.hp, 7);
-  EXPECT_EQ(player.hp, 8);
+  EXPECT_EQ(player.hp, 10);
   EXPECT_FALSE(duel.isOver());
 }
 
-TEST(TestDuel, defeatedOpponentDoesNotStrikeBack) {
+TEST(TestDuel, opponentTurnHitsPlayerOnly) {
+  StubFighter player(10, 3);
+  StubFighter foe(10, 2);
+  Duel duel(player, foe);
+  duel.opponentTurn();
+  EXPECT_EQ(player.hp, 8);
+  EXPECT_EQ(foe.hp, 10);
+}
+
+TEST(TestDuel, defeatedOpponentCannotTakeTurn) {
   StubFighter player(10, 5);
   StubFighter foe(5, 4);
   Duel duel(player, foe);
-  duel.playRound();
+  duel.playerAttack();
+  duel.opponentTurn();
   EXPECT_EQ(foe.attacks, 0);
   EXPECT_EQ(player.hp, 10);
   EXPECT_TRUE(duel.isOver());
-  EXPECT_TRUE(duel.challengerWon());
+  EXPECT_TRUE(duel.playerWon());
 }
 
-TEST(TestDuel, challengerCanLose) {
+TEST(TestDuel, playerCanLose) {
   StubFighter player(3, 1);
   StubFighter foe(10, 3);
   Duel duel(player, foe);
-  duel.playRound();
+  duel.opponentTurn();
   EXPECT_TRUE(duel.isOver());
-  EXPECT_FALSE(duel.challengerWon());
+  EXPECT_FALSE(duel.playerWon());
 }
 
-TEST(TestDuel, finishedDuelIgnoresMoreRounds) {
+TEST(TestDuel, finishedDuelIgnoresMoreAttacks) {
   StubFighter player(10, 5);
   StubFighter foe(5, 4);
   Duel duel(player, foe);
-  duel.playRound();
-  duel.playRound();
+  duel.playerAttack();
+  duel.playerAttack();
   EXPECT_EQ(player.attacks, 1);
   EXPECT_EQ(foe.hp, 0);
 }

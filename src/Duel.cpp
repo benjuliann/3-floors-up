@@ -8,12 +8,14 @@
 Duel::Duel(Combatant& challenger, Combatant& opponent)
     : challenger(challenger), opponent(opponent) {}
 
-void Duel::playRound() {
-  if (isOver()) {
-    return;
+void Duel::playerAttack() {
+  if (!isOver()) {
+    challenger.attack(opponent);
   }
-  challenger.attack(opponent);
-  if (!opponent.isDefeated()) {
+}
+
+void Duel::opponentTurn() {
+  if (!isOver()) {
     opponent.attack(challenger);
   }
 }
@@ -22,6 +24,6 @@ bool Duel::isOver() const {
   return challenger.isDefeated() || opponent.isDefeated();
 }
 
-bool Duel::challengerWon() const {
+bool Duel::playerWon() const {
   return isOver() && !challenger.isDefeated();
 }

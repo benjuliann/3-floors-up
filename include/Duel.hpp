@@ -9,7 +9,7 @@
 
 /**
  * @class Duel Duel.hpp "Duel.hpp"
- * @brief Runs the rounds of a fight between a challenger and an opponent.
+ * @brief Runs the turns of a fight between a challenger and an opponent.
  *
  * Duel only knows about the Combatant interface, not Player or Duelist,
  * so any two fighters can duel (DIP). It does not print anything: the
@@ -24,17 +24,17 @@ class Duel {
    */
   Duel(Combatant& challenger, Combatant& opponent);  // NOLINT
 
-  /**
-   * @brief Plays one round: the challenger attacks, then the opponent
-   * strikes back if it is still standing. Does nothing once the duel is over.
-   */
-  void playRound();
+  /** @brief The challenger attacks. Does nothing once the duel is over. */
+  void playerAttack();
+
+  /** @brief The opponent attacks. Does nothing once the duel is over. */
+  void opponentTurn();
 
   /** @return true once either fighter has been defeated */
   bool isOver() const;
 
   /** @return true if the duel is over and the challenger is still standing */
-  bool challengerWon() const;
+  bool playerWon() const;
 
  private:
   Combatant& challenger;

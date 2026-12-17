@@ -144,7 +144,7 @@ void Game::run() {
       }
       continue;
     }
-    if (duel != nullptr && !parsed.command->allowedInDuel()) {
+    if (activeDuel != nullptr && !parsed.command->allowedInDuel()) {
       out << "You can't do that in the middle of a duel! "
           << "Type 'attack' or 'flee'.\n";
       continue;
@@ -173,25 +173,25 @@ void Game::quit() { running = false; }
 
 void Game::startDuel(Duelist& foe) {
   opponent = &foe;
-  duel = std::make_unique<Duel>(player, foe);
+  activeDuel = std::make_unique<Duel>(player, foe);
   out << foe.getName() << " steps forward and challenges you to a duel!\n"
       << "Type 'attack' to fight or 'flee' to run.\n";
 }
 
-Duel* Game::getDuel() const { return duel.get(); }
+Duel* Game::getDuel() const { return activeDuel.get(); }
 
 Duelist* Game::getOpponent() const { return opponent; }
 
 void Game::endDuel() {
-  duel.reset();
+  activeDuel.reset();
   opponent = nullptr;
 }
 
 void Game::checkDuel() {
-  if (duel == nullptr || !duel->isOver()) {
+  if (activeDuel == nullptr || !activeDuel->isOver()) {
     return;
   }
-  if (duel->challengerWon()) {
+  if (activeDuel->playerWon()) {
     out << "You defeated " << opponent->getName() << "!\n";
   } else {
     out << opponent->getName() << " strikes you down. "

@@ -27,7 +27,8 @@ void AttackCommand::execute(Game& game, const std::vector<std::string>&) {
     weapon = "fists";
   }
 
-  duel->playRound();
+  duel->playerAttack();
+  duel->opponentTurn();
 
   out << "You strike " << opponent.getName() << " with your " << weapon
       << ". (" << opponent.getName() << ": " << opponent.getHp()
