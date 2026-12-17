@@ -18,6 +18,12 @@ std::string Room::describe() const {
       text += " " + item->getName();
     }
   }
+  if (!npcs.empty()) {
+    text += "\nPeople here: ";
+    for (size_t i = 0; i < npcs.size(); ++i) {
+      text += (i > 0 ? ", " : "") + npcs[i]->getName();
+    }
+  }
   if (!exits.empty()) {
     text += "\nExits:";
     for (const auto& exit : exits) {
@@ -52,6 +58,20 @@ std::unique_ptr<Item> Room::removeItem(const std::string& name) {
   std::unique_ptr<Item> item = std::move(*found);
   items.erase(found);
   return item;
+}
+
+void Room::addNpc(std::unique_ptr<NPC> npc) {
+  if (npc) {
+    npcs.push_back(std::move(npc));
+  }
+}
+
+NPC* Room::findNpc(const std::string& name) const {
+  auto found = std::find_if(npcs.begin(), npcs.end(),
+                            [&name](const std::unique_ptr<NPC>& npc) {
+                              return npc->getName() == name;
+                            });
+  return found == npcs.end() ? nullptr : found->get();
 }
 
 bool Room::isLocked() const { return locked; }

@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "Item.hpp"
+#include "NPC.hpp"
 
 class Player;
 
@@ -75,6 +76,12 @@ class Room {
    */
   virtual std::unique_ptr<Item> removeItem(const std::string& name);
 
+  /** @brief Puts an NPC in the room. The room takes ownership. */
+  void addNpc(std::unique_ptr<NPC> npc);
+
+  /** @return The NPC with that name, or nullptr if there isn't one */
+  NPC* findNpc(const std::string& name) const;
+
   /** @return true if this room is locked */
   bool isLocked() const;
 
@@ -103,6 +110,7 @@ class Room {
   std::string description;
   std::map<std::string, Room*> exits;
   std::vector<std::unique_ptr<Item>> items;
+  std::vector<std::unique_ptr<NPC>> npcs;
   bool locked;
 };
 
