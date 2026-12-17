@@ -22,7 +22,7 @@ class Duel {
    * @param challenger the fighter who attacks first (the player).
    * @param opponent the fighter who strikes back.
    */
-  Duel(Combatant& challenger, Combatant& opponent);
+  Duel(Combatant& challenger, Combatant& opponent);  // NOLINT
 
   /**
    * @brief Plays one round: the challenger attacks, then the opponent
