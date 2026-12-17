@@ -8,10 +8,15 @@
 #include <ostream>
 #include <string>
 
+#include "ArenaRoom.hpp"
+#include "AttackCommand.hpp"
 #include "CommandParser.hpp"
 #include "DamageType.hpp"
 #include "DarkRoom.hpp"
 #include "DropCommand.hpp"
+#include "Duel.hpp"
+#include "Duelist.hpp"
+#include "FleeCommand.hpp"
 #include "Hall.hpp"
 #include "HelpCommand.hpp"
 #include "Key.hpp"
@@ -47,12 +52,18 @@ void Game::buildWorld() {
       std::make_unique<Hall>("Library", "Dusty shelves and aging books."));
   rooms.push_back(
       std::make_unique<Hall>("Summit", "The top of the tower! Congrats!"));
+  rooms.push_back(std::make_unique<ArenaRoom>(
+      "Arena", "A sand-covered ring at the base of the tower.",
+      std::make_unique<Duelist>("Lettuce",
+                                "A towering duelist in leafy green armour.",
+                                20, 4, DamageType::Blunt)));
 
   Room* gate = rooms[0].get();
   Room* courtyard = rooms[1].get();
   Room* armory = rooms[2].get();
   Room* library = rooms[3].get();
   summit = rooms[4].get();
+  Room* arena = rooms[5].get();
 
   gate->connect("north", courtyard);
   courtyard->connect("south", gate);
@@ -62,6 +73,8 @@ void Game::buildWorld() {
   library->connect("west", courtyard);
   courtyard->connect("up", summit);
   summit->connect("down", courtyard);
+  courtyard->connect("north", arena);
+  arena->connect("south", courtyard);
   summit->lock();
 
   gate->addItem(std::make_unique<Torch>("torch", "A burning torch."));
@@ -88,6 +101,10 @@ void Game::registerCommands() {
   parser.registerCommand("inventory", inventory);
   parser.registerCommand("inv", inventory);
   parser.registerCommand("i", inventory);
+  parser.registerCommand("attack",
+                         [] { return std::make_unique<AttackCommand>(); });
+  parser.registerCommand("flee",
+                         [] { return std::make_unique<FleeCommand>(); });
   parser.registerCommand("help",
                          [] { return std::make_unique<HelpCommand>(); });
   parser.registerCommand("quit",
@@ -127,8 +144,14 @@ void Game::run() {
       }
       continue;
     }
+    if (duel != nullptr && !parsed.command->allowedInDuel()) {
+      out << "You can't do that in the middle of a duel! "
+          << "Type 'attack' or 'flee'.\n";
+      continue;
+    }
     ++moves;
     parsed.command->execute(*this, parsed.args);
+    checkDuel();
 
     if (player.getCurrentRoom() == summit) {
       out << "\nAt last, you've reached the summit. YOU WIN!\n";
@@ -147,5 +170,35 @@ Player& Game::getPlayer() { return player; }
 std::ostream& Game::output() { return out; }
 
 void Game::quit() { running = false; }
+
+void Game::startDuel(Duelist& foe) {
+  opponent = &foe;
+  duel = std::make_unique<Duel>(player, foe);
+  out << foe.getName() << " steps forward and challenges you to a duel!\n"
+      << "Type 'attack' to fight or 'flee' to run.\n";
+}
+
+Duel* Game::getDuel() const { return duel.get(); }
+
+Duelist* Game::getOpponent() const { return opponent; }
+
+void Game::endDuel() {
+  duel.reset();
+  opponent = nullptr;
+}
+
+void Game::checkDuel() {
+  if (duel == nullptr || !duel->isOver()) {
+    return;
+  }
+  if (duel->challengerWon()) {
+    out << "You defeated " << opponent->getName() << "!\n";
+  } else {
+    out << opponent->getName() << " strikes you down. "
+        << "You have been defeated. GAME OVER.\n";
+    running = false;
+  }
+  endDuel();
+}
 
 bool Game::isGameOver() const { return !running || moves >= MAX_MOVES; }

@@ -13,7 +13,7 @@
 #include "Item.hpp"
 #include "NPC.hpp"
 
-class Player;
+class Game;
 
 /**
  * @class Room Room.hpp "Room.hpp"
@@ -45,10 +45,11 @@ class Room {
   virtual std::string describe() const;
 
   /**
-   * @brief Called when the player enters the room.
-   * @param player The player entering
+   * @brief Called after the player enters the room. Does nothing by
+   * default; subclasses such as ArenaRoom react to the player arriving.
+   * @param game The game being played
    */
-  virtual void onEnter(Player& player);  // NOLINT
+  virtual void onEnter(Game& game);  // NOLINT
 
   /**
    * @brief Tries to light the room.

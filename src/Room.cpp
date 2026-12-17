@@ -1,6 +1,8 @@
 #include "Room.hpp"
 
 #include <algorithm>
+#include <memory>
+#include <string>
 #include <utility>
 
 Room::Room(const std::string& name, const std::string& description)
@@ -33,7 +35,7 @@ std::string Room::describe() const {
   return text;
 }
 
-void Room::onEnter(Player& player) {}
+void Room::onEnter(Game&) {}
 
 bool Room::light() { return false; }
 

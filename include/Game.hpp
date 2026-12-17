@@ -11,8 +11,11 @@
 #include <vector>
 
 #include "CommandParser.hpp"
+#include "Duel.hpp"
 #include "Player.hpp"
 #include "Room.hpp"
+
+class Duelist;
 
 /**
  * @class Game Game.hpp "Game.hpp"
@@ -57,9 +60,25 @@ class Game {
   void quit();
 
   /**
+   * @brief Starts a duel between the player and a duelist. While it runs,
+   * only commands that are allowedInDuel() can be used.
+   * @param opponent the duelist to fight (not owned).
+   */
+  void startDuel(Duelist& opponent);  // NOLINT
+
+  /** @return the duel in progress, or nullptr if there isn't one */
+  Duel* getDuel() const;
+
+  /** @return the duelist being fought, or nullptr if there is no duel */
+  Duelist* getOpponent() const;
+
+  /** @brief Ends the current duel, if any, without a winner. */
+  void endDuel();
+
+  /**
    * @brief Checks for a win or a loss.
-   * @return true if the player reached the summit, quit, or used
-   * MAX_MOVES commands.
+   * @return true if the player reached the summit, quit, was defeated in
+   * a duel, or used MAX_MOVES commands.
    */
   bool isGameOver() const;
 
@@ -70,12 +89,20 @@ class Game {
   /** @brief Registers every command verb with the parser. */
   void registerCommands();
 
+  /**
+   * @brief After each command, ends a finished duel: a win frees the player,
+   * a loss ends the game.
+   */
+  void checkDuel();
+
   std::istream& in;
   std::ostream& out;
   std::vector<std::unique_ptr<Room>> rooms;
   Room* summit = nullptr;
   Player player;
   CommandParser parser;
+  std::unique_ptr<Duel> duel;
+  Duelist* opponent = nullptr;
   int moves = 0;
   bool running = true;
 };
