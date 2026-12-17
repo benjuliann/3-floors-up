@@ -28,6 +28,12 @@ class Player : public Character, public Combatant {
   /** @return The room the player is in */
   Room* getCurrentRoom() const;
 
+  /** @return The room the player was in before the last move, or nullptr */
+  Room* getPreviousRoom() const;
+
+  /** @return The name of the equipped weapon, or "" when fighting barehanded */
+  std::string getEquippedWeapon() const;
+
   /** @return The player's inventory */
   Inventory& getInventory();
 
@@ -45,6 +51,7 @@ class Player : public Character, public Combatant {
 
  private:
   Room* currentRoom = nullptr;
+  Room* previousRoom = nullptr;
   Inventory inventory;
   int hp;
   int maxHp;

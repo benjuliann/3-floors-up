@@ -29,11 +29,20 @@ void Player::heal(int amount) {
 }
 
 void Player::moveTo(Room* room) {
+  previousRoom = currentRoom;
   currentRoom = room;
 }
 
 Room* Player::getCurrentRoom() const {
   return currentRoom;
+}
+
+Room* Player::getPreviousRoom() const {
+  return previousRoom;
+}
+
+std::string Player::getEquippedWeapon() const {
+  return equippedWeapon;
 }
 
 Inventory& Player::getInventory() {

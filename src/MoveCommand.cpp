@@ -33,6 +33,6 @@ void MoveCommand::execute(Game& game, const std::vector<std::string>& args) {
   }
 
   player.moveTo(next);
-  next->onEnter(player);  // e.g. ArenaRoom starts a duel
   out << next->describe() << "\n";
+  next->onEnter(game);  // e.g. ArenaRoom starts a duel
 }

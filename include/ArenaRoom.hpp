@@ -5,16 +5,17 @@
 #ifndef ARENAROOM_HPP_INCLUDED
 #define ARENAROOM_HPP_INCLUDED
 
+#include <memory>
 #include <string>
 
 #include "Room.hpp"
 
 class Duelist;
-class Player;
+class Game;
 
 /**
  * @class ArenaRoom ArenaRoom.hpp "ArenaRoom.hpp"
- * @brief Holds a duelist and remembers whether it has been defeated.
+ * @brief Holds a duelist who challenges the player on entry.
  */
 class ArenaRoom : public Room {
  public:
@@ -22,26 +23,23 @@ class ArenaRoom : public Room {
    * @brief Creates an arena.
    * @param name The room's name
    * @param description What the player sees on looking around
-   * @param duelist The duelist in the arena (not owned), or nullptr
+   * @param duelist The duelist guarding the arena, or nullptr. The room
+   * takes ownership and lists the duelist with the other people in it.
    */
   ArenaRoom(const std::string& name, const std::string& description,
-            Duelist* duelist = nullptr);
+            std::unique_ptr<Duelist> duelist = nullptr);
 
   /**
-   * @brief Called when the player enters. Does nothing until duels exist.
-   * @param player The player entering
+   * @brief Starts a duel if the duelist here is still standing.
+   * @param game The game being played
    */
-  void onEnter(Player& player) override;
+  void onEnter(Game& game) override;
 
-  /** @brief Records that the duelist has been defeated. */
-  void markDefeated();
-
-  /** @return true if the duelist has been defeated */
+  /** @return true if there is no duelist here or it has been beaten */
   bool isDefeated() const;
 
  private:
   Duelist* duelist;
-  bool defeated;
 };
 
 #endif  // ARENAROOM_HPP_INCLUDED
