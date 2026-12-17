@@ -1,0 +1,24 @@
+#ifndef DUELIST_H
+#define DUELIST_H
+
+#include <string>
+#include "NPC.hpp"
+#include "Combatant.hpp"
+
+class Duelist : public NPC, public Combatant {
+ public:
+  Duelist(const std::string& name, const std::string& description,
+          int hp, int damage, DamageType weakness);
+
+  std::string talk(Player& player) override;
+  void attack(Combatant& target) override;
+  void takeDamage(int amount, DamageType type) override;
+  bool isDefeated() const override;
+
+ private:
+  int hp;
+  int damage;
+  DamageType weakness;
+};
+
+#endif
