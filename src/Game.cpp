@@ -25,7 +25,13 @@
 #include "Torch.hpp"
 #include "Weapon.hpp"
 
-Game::Game(std::istream& in, std::ostream& out) : in(in), out(out) {
+Game::Game(std::istream& in, std::ostream& out)
+    : in(in), 
+      out(out), 
+      player("Challenger", 
+             "A lone challenger sent to take the tower back from its three "
+             "duelists.", 
+             30) {
   buildWorld();
   registerCommands();
 }

@@ -1,39 +1,54 @@
-/**
- * @file Player.hpp
- * @brief The player: where they are and what they carry.
- *
- * NOTE: This is a minimal version moved out of main.cpp so the commands
- * and Game can use it. When merging, prefer the full Player implementation
- * from the characters branch (HP, equip, attack, ...).
- */
 #ifndef PLAYER_HPP_INCLUDED
 #define PLAYER_HPP_INCLUDED
 
+#include <string>
+
+#include "Character.hpp"
+#include "Combatant.hpp"
+#include "DamageType.hpp"
 #include "Inventory.hpp"
 
 class Room;
 
-/**
- * @class Player Player.hpp "Player.hpp"
- * @brief The person the user controls.
- */
-class Player {
+/** @brief The person the user controls. */
+class Player : public Character, public Combatant {
  public:
-  /**
-   * @brief Moves the player to a new room.
-   * @param room the room to move to (not owned).
-   */
+  /** @brief Creates the player with full HP and an empty inventory. */
+  Player(const std::string& name, const std::string& description, int maxHp);
+
+  /** @brief Equips a weapon from the inventory. False if not carried. */
+  bool equip(const std::string& weaponName);
+
+  /** @brief Restores HP, up to maxHp. */
+  void heal(int amount);
+
+  /** @brief Moves the player to a new room. */
   void moveTo(Room* room);
 
-  /** @return the room the player is in, or nullptr before the game starts */
+  /** @return The room the player is in */
   Room* getCurrentRoom() const;
 
-  /** @return the player's inventory */
+  /** @return The player's inventory */
   Inventory& getInventory();
+
+  /** @return The player's current HP */
+  int getHp() const;
+
+  /** @brief Hits the target with the equipped weapon's damage and type. */
+  void attack(Combatant& target) override;  // NOLINT
+
+  /** @brief Lowers HP by the amount. */
+  void takeDamage(int amount, DamageType type) override;
+
+  /** @return true if HP is 0 */
+  bool isDefeated() const override;
 
  private:
   Room* currentRoom = nullptr;
   Inventory inventory;
+  int hp;
+  int maxHp;
+  std::string equippedWeapon;
 };
 
 #endif  // PLAYER_HPP_INCLUDED
