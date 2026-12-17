@@ -74,12 +74,73 @@ TEST(TestCombatFlow, losingDuelEndsGame) {
   EXPECT_FALSE(contains(out, "There's no one to fight here."));
 }
 
-TEST(TestCombatFlow, fleeReturnsToPreviousRoom) {
+TEST(TestCombatFlow, fleeCostsAHitAndReturnsToPreviousRoom) {
   std::string out = play("go north\ngo north\nattack\nflee\nlook\n");
-  EXPECT_TRUE(contains(out, "You flee back the way you came."));
   EXPECT_TRUE(contains(out, "(Lettuce: 18 HP)"));
-  std::string afterFlee = out.substr(out.find("You flee"));
+  EXPECT_TRUE(contains(out, "strikes as you turn to run. (You: 22 HP)"));
+  std::string afterFlee = out.substr(out.find("You slip away"));
   EXPECT_TRUE(contains(afterFlee, "Courtyard"));
+}
+
+TEST(TestCombatFlow, fleeingCanStillGetYouKilled) {
+  std::string commands = "go north\ngo north\n";
+  for (int i = 0; i < 7; ++i) {
+    commands += "attack\n";
+  }
+  commands += "flee\nlook\n";
+  std::string out = play(commands);
+  EXPECT_TRUE(contains(out, "GAME OVER"));
+  EXPECT_FALSE(contains(out, "You slip away"));
+}
+
+TEST(TestCombatFlow, attackByNameChallengesAgain) {
+  std::string out = play("go north\ngo north\nflee\ngo north\n"
+                         "flee\nattack nobody\n");
+  EXPECT_TRUE(contains(out, "There is no one called 'nobody' here."));
+
+  out = play("go north\ngo north\nflee\ngo north\nflee\ngo north\n"
+             "flee\n");
+  EXPECT_TRUE(contains(out, "steps forward"));
+}
+
+TEST(TestCombatFlow, villagerIsNotLookingForAFight) {
+  EXPECT_TRUE(contains(play("attack old man\n"),
+                       "Old Man is not looking for a fight."));
+}
+
+TEST(TestCombatFlow, beatenDuelistCannotBeChallenged) {
+  std::string out = play(std::string(ARMED_TO_ARENA) +
+                         "attack\nattack lettuce\ntalk lettuce\n");
+  EXPECT_TRUE(contains(out, "Lettuce has already been beaten."));
+  EXPECT_TRUE(contains(out, "lies beaten"));
+}
+
+TEST(TestCombatFlow, talkToVillagerGivesGift) {
+  std::string out = play("talk old man\ninventory\n");
+  EXPECT_TRUE(contains(out, "Each one has a weakness."));
+  EXPECT_TRUE(contains(out, "hands you the potion"));
+  EXPECT_TRUE(contains(out, "You are carrying: potion"));
+}
+
+TEST(TestCombatFlow, talkNeedsSomeoneThere) {
+  EXPECT_TRUE(contains(play("talk\n"), "Talk to whom?"));
+  EXPECT_TRUE(contains(play("talk ghost\n"),
+                       "There is no one called 'ghost' here."));
+}
+
+TEST(TestCombatFlow, cannotTalkDuringDuel) {
+  std::string out = play("go north\ngo north\ntalk lettuce\n");
+  EXPECT_TRUE(contains(out, "You can't do that in the middle of a duel!"));
+}
+
+TEST(TestCombatFlow, potionHealsMidDuel) {
+  testing::internal::CaptureStdout();
+  std::string out = play("talk old man\ngo north\ngo north\nattack\n"
+                         "use potion\nuse potion\n");
+  std::string printed = testing::internal::GetCapturedStdout();
+  EXPECT_TRUE(contains(out, "(You: 26 HP)"));
+  EXPECT_TRUE(contains(printed, "You drink the potion. (You: 30 HP)"));
+  EXPECT_TRUE(contains(printed, "The potion is empty."));
 }
 
 TEST(TestCombatFlow, arenaWithoutDuelistIsAlreadyClear) {

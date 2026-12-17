@@ -9,14 +9,14 @@
 #include <string>
 
 #include "ArenaRoom.hpp"
-#include "AttackCommand.hpp"
+#include "Attack.hpp"
 #include "CommandParser.hpp"
 #include "DamageType.hpp"
 #include "DarkRoom.hpp"
 #include "DropCommand.hpp"
 #include "Duel.hpp"
 #include "Duelist.hpp"
-#include "FleeCommand.hpp"
+#include "Flee.hpp"
 #include "Hall.hpp"
 #include "HelpCommand.hpp"
 #include "Key.hpp"
@@ -24,10 +24,13 @@
 #include "MoveCommand.hpp"
 #include "QuitCommand.hpp"
 #include "Room.hpp"
+#include "Potion.hpp"
 #include "TakeCommand.hpp"
+#include "Talk.hpp"
 #include "Torch.hpp"
 #include "Use.hpp"
 #include "ViewInventory.hpp"
+#include "Villager.hpp"
 #include "Weapon.hpp"
 
 Game::Game(std::istream& in, std::ostream& out)
@@ -78,6 +81,10 @@ void Game::buildWorld() {
   summit->lock();
 
   gate->addItem(std::make_unique<Torch>("torch", "A burning torch."));
+  gate->addNpc(std::make_unique<Villager>(
+      "Old Man", "The old man who sent you to the tower.",
+      "Three duelists hold the tower. Each one has a weakness.",
+      std::make_unique<Potion>("potion", "A small red healing potion.", 15)));
   armory->addItem(std::make_unique<Weapon>("hammer", "A heavy iron hammer.", 10,
                                            DamageType::Blunt));
   library->addItem(std::make_unique<Key>("key", "A rusty iron key."));
@@ -102,9 +109,10 @@ void Game::registerCommands() {
   parser.registerCommand("inv", inventory);
   parser.registerCommand("i", inventory);
   parser.registerCommand("attack",
-                         [] { return std::make_unique<AttackCommand>(); });
+                         [] { return std::make_unique<Attack>(); });
   parser.registerCommand("flee",
-                         [] { return std::make_unique<FleeCommand>(); });
+                         [] { return std::make_unique<Flee>(); });
+  parser.registerCommand("talk", [] { return std::make_unique<Talk>(); });
   parser.registerCommand("help",
                          [] { return std::make_unique<HelpCommand>(); });
   parser.registerCommand("quit",

@@ -1,9 +1,9 @@
 /**
- * @file FleeCommand.hpp
+ * @file Flee.hpp
  * @brief Command that runs away from a duel.
  */
-#ifndef FLEECOMMAND_HPP_INCLUDED
-#define FLEECOMMAND_HPP_INCLUDED
+#ifndef FLEE_HPP_INCLUDED
+#define FLEE_HPP_INCLUDED
 
 #include <string>
 #include <vector>
@@ -11,11 +11,11 @@
 #include "Command.hpp"
 
 /**
- * @class FleeCommand
- * @brief "flee": ends the current duel and moves the player back to the
- * room they came from. The duelist keeps any damage taken.
+ * @class Flee
+ * @brief "flee": the opponent gets one parting strike, then the player
+ * runs back to the room they came from. The duelist keeps any damage taken.
  */
-class FleeCommand : public Command {
+class Flee : public Command {
  public:
   /**
    * @brief Escapes the duel, or says there is nothing to flee from.
@@ -31,4 +31,4 @@ class FleeCommand : public Command {
   bool allowedInDuel() const override;
 };
 
-#endif  // FLEECOMMAND_HPP_INCLUDED
+#endif  // FLEE_HPP_INCLUDED
