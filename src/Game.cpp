@@ -20,17 +20,17 @@
 #include "QuitCommand.hpp"
 #include "Room.hpp"
 #include "TakeCommand.hpp"
-#include "ViewInventory.hpp"
-#include "Use.hpp"
 #include "Torch.hpp"
+#include "Use.hpp"
+#include "ViewInventory.hpp"
 #include "Weapon.hpp"
 
 Game::Game(std::istream& in, std::ostream& out)
-    : in(in), 
-      out(out), 
-      player("Challenger", 
+    : in(in),
+      out(out),
+      player("Challenger",
              "A lone challenger sent to take the tower back from its three "
-             "duelists.", 
+             "duelists.",
              30) {
   buildWorld();
   registerCommands();
@@ -40,14 +40,13 @@ void Game::buildWorld() {
   rooms.push_back(std::make_unique<Hall>(
       "Gate",
       "After the rigourous journey, here you are the foot of the tower."));
-  rooms.push_back(std::make_unique<Hall>(
-      "Courtyard", "An open courtyard."));
+  rooms.push_back(std::make_unique<Hall>("Courtyard", "An open courtyard."));
   rooms.push_back(std::make_unique<DarkRoom>(
       "Armory", "Every wall surrounded by racks of old weapons."));
-  rooms.push_back(std::make_unique<Hall>(
-      "Library", "Dusty shelves and aging books."));
-  rooms.push_back(std::make_unique<Hall>(
-      "Summit", "The top of the tower! Congrats!"));
+  rooms.push_back(
+      std::make_unique<Hall>("Library", "Dusty shelves and aging books."));
+  rooms.push_back(
+      std::make_unique<Hall>("Summit", "The top of the tower! Congrats!"));
 
   Room* gate = rooms[0].get();
   Room* courtyard = rooms[1].get();
@@ -66,8 +65,8 @@ void Game::buildWorld() {
   summit->lock();
 
   gate->addItem(std::make_unique<Torch>("torch", "A burning torch."));
-  armory->addItem(std::make_unique<Weapon>(
-      "hammer", "A heavy iron hammer.", 10, DamageType::Blunt));
+  armory->addItem(std::make_unique<Weapon>("hammer", "A heavy iron hammer.", 10,
+                                           DamageType::Blunt));
   library->addItem(std::make_unique<Key>("key", "A rusty iron key."));
 
   player.moveTo(gate);
@@ -143,18 +142,10 @@ void Game::run() {
   out << "Goodbye!\n";
 }
 
-Player& Game::getPlayer() {
-  return player;
-}
+Player& Game::getPlayer() { return player; }
 
-std::ostream& Game::output() {
-  return out;
-}
+std::ostream& Game::output() { return out; }
 
-void Game::quit() {
-  running = false;
-}
+void Game::quit() { running = false; }
 
-bool Game::isGameOver() const {
-  return !running || moves >= MAX_MOVES;
-}
+bool Game::isGameOver() const { return !running || moves >= MAX_MOVES; }
