@@ -49,13 +49,28 @@ Last Updated: 2025-10-10 by Nicole Wilson [n.wilson@uleth.ca]
 * Added NPC support to Room (addNpc, findNpc, and NPCs listed in describe)
 
 ### Hayden Davac
-* c
+* Added the Duel class for turn-based fights, and made duels start when the player enters an arena.
+* Added weapon equipping through the Use command, tracking of the player's previous room, and duelist HP display.
+* Made drinking a potion heal the player, and made NPC names case-insensitive.
+* Refactored Duel and Game names to match the class diagram and fixed cpplint errors on the Duel constructor.
 
 ### Talal Habib
-* c
+* Updated the Take and Drop commands to move items between the room and the player's inventory, print a message if
+  the item isn't found, and block them during a duel.
+* Updated the Use command to find an item in the inventory, call its virtual use(), and remove it if consumed. Use is
+  allowed during a duel, where it costs the player's turn.
+* Implemented the Talk command: finds an NPC in the current room and calls talk(); prints a message if nobody by that
+  name is there, and is blocked during a duel.
+* Implemented the Attack command: starts a duel with the named Duelist, or takes an attack turn during one. Villagers
+  refuse to fight.
+* Implemented the Flee command: tries to escape a duel and gives the opponent a free turn on failure; outside a duel it
+  says there is nothing to flee from.
 
 ### Benjamin Noel
-* Added intro screen to Game class
+* Added an intro screen to the Game class using ASCII, title, banner, storyline
+* Added full map in proper timeline (Gate, Courtyard, Arena, DarkRoom) and connected the rooms.
+* Created ASCII art for duels, items, and win/defeat screens.
+* Updated the unit tests to match the full map.
 
 Notes:
 
