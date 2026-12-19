@@ -100,4 +100,4 @@ inline std::string victoryFor(const std::string& duelistName) {
 
 }  // namespace Screens
 
-#endif  
+#endif

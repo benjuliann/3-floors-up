@@ -409,7 +409,7 @@ void Game::checkDuel() {
     return;
   }
   if (activeDuel->playerWon()) {
-    out << Screens::victoryFor(opponent->getName()) << "\n" 
+    out << Screens::victoryFor(opponent->getName()) << "\n"
     << "You defeated " << opponent->getName() << "!\n";
   } else {
     out << opponent->getName() << " strikes you down. "
