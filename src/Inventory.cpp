@@ -43,7 +43,7 @@ bool Inventory::isFull() const {
 std::string Inventory::list() const {
   std::string text;
   for (const auto& item : items) {
-    text += (text.empty() ? "" : " ") + item->getName();
+    text += (text.empty() ? "" : ", ") + item->getName();
   }
   return text;
 }
