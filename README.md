@@ -44,7 +44,6 @@ Last Updated: 2025-10-10 by Nicole Wilson [n.wilson@uleth.ca]
 
 ## Full Implementation Phase:
 ### James Baes
-* Implemented the Use and view-inventory commands and the Torch/dark-room interaction. 
 * Built the character hierarchy (Character, Combatant, NPC, Villager, Duelist) and replaced the placeholder Player 
   with the full version (HP, equip, heal, attack).
 * Added NPC support to Room (addNpc, findNpc, and NPCs listed in describe)
