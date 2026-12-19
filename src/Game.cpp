@@ -413,7 +413,8 @@ void Game::checkDuel() {
     << "You defeated " << opponent->getName() << "!\n";
   } else {
     out << opponent->getName() << " strikes you down. "
-        << "You have been defeated.\n";
+        << "You have been defeated.\n"
+        << Screens::GAME_OVER << "\n";
     running = false;
   }
   endDuel();
