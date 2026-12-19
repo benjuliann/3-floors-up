@@ -45,50 +45,86 @@ Game::Game(std::istream& in, std::ostream& out)
 }
 
 void Game::buildWorld() {
-  rooms.push_back(std::make_unique<Hall>(
-      "Gate",
-      "After the rigourous journey, here you are the foot of the tower."));
-  rooms.push_back(std::make_unique<Hall>("Courtyard", "An open courtyard."));
-  rooms.push_back(std::make_unique<DarkRoom>(
-      "Armory", "Every wall surrounded by racks of old weapons."));
-  rooms.push_back(
-      std::make_unique<Hall>("Library", "Dusty shelves and aging books."));
-  rooms.push_back(
-      std::make_unique<Hall>("Summit", "The top of the tower! Congrats!"));
+  // ---- Rooms (indices matter for the pointers below) ----
+  rooms.push_back(std::make_unique<Hall>("Gate",
+      "After the rigorous journey, you stand at the foot of the tower. "
+      "An iron gate blocks the way north."));
+  rooms.push_back(std::make_unique<Hall>("Courtyard",
+      "An open courtyard. A villager watches you warily."));
+  rooms.push_back(std::make_unique<Hall>("Courtyard West",
+      "A quiet corner of the courtyard, overgrown with ivy."));
+  rooms.push_back(std::make_unique<Hall>("Courtyard East",
+      "A crumbling fountain sits in the east courtyard."));
   rooms.push_back(std::make_unique<ArenaRoom>(
-      "Arena", "A sand-covered ring at the base of the tower.",
+      "Arena 1", "Floor 1. A sand-covered ring.",
       std::make_unique<Duelist>("Lettuce",
-                                "A towering duelist in leafy green armour.",
-                                20, 4, DamageType::Blunt)));
+          "A towering duelist in leafy green armour.",
+          20, 4, DamageType::Slash)));
+  rooms.push_back(std::make_unique<DarkRoom>("Armoury",
+      "Every wall is lined with racks of old weapons."));
+  rooms.push_back(std::make_unique<ArenaRoom>(
+      "Arena 2", "Floor 2. The floor is cracked from heavy blows.",
+      std::make_unique<Duelist>("Rocky",
+          "A hulking duelist with skin like stone.",
+          25, 5, DamageType::Blunt)));
+  rooms.push_back(std::make_unique<DarkRoom>("Dark Room 2",
+      "A cramped storeroom, warm with old embers."));
+  rooms.push_back(std::make_unique<ArenaRoom>(
+      "Arena 3", "Floor 3. Frost creeps up the walls toward a golden door.",
+      std::make_unique<Duelist>("Ice Man",
+          "The champion of the tower, cold as winter.",
+          30, 6, DamageType::Fire)));
+  rooms.push_back(std::make_unique<Hall>("Winner Room",
+      "The top of the tower! Good luck has carried you here."));
 
-  Room* gate = rooms[0].get();
-  Room* courtyard = rooms[1].get();
-  Room* armory = rooms[2].get();
-  Room* library = rooms[3].get();
-  summit = rooms[4].get();
-  Room* arena = rooms[5].get();
+  Room* gate       = rooms[0].get();
+  Room* courtyard  = rooms[1].get();
+  Room* courtWest  = rooms[2].get();
+  Room* courtEast  = rooms[3].get();
+  Room* arena1     = rooms[4].get();
+  Room* armoury    = rooms[5].get();
+  Room* arena2     = rooms[6].get();
+  Room* darkRoom2  = rooms[7].get();
+  Room* arena3     = rooms[8].get();
+  Room* winnerRoom = rooms[9].get();
+  summit = winnerRoom;  // reaching this room wins the game
 
-  gate->connect("north", courtyard);
-  courtyard->connect("south", gate);
-  courtyard->connect("west", armory);
-  armory->connect("east", courtyard);
-  courtyard->connect("east", library);
-  library->connect("west", courtyard);
-  courtyard->connect("up", summit);
-  summit->connect("down", courtyard);
-  courtyard->connect("north", arena);
-  arena->connect("south", courtyard);
-  summit->lock();
+  // ---- Exits ----
+  gate->connect("north", courtyard);      courtyard->connect("south", gate);
+  courtyard->connect("west", courtWest);  courtWest->connect("east", courtyard);
+  courtyard->connect("east", courtEast);  courtEast->connect("west", courtyard);
+  courtyard->connect("up", arena1);       arena1->connect("down", courtyard);
 
-  gate->addItem(std::make_unique<Torch>("torch", "A burning torch."));
+  arena1->connect("east", armoury);       armoury->connect("west", arena1);
+  armoury->connect("east", arena2);       arena2->connect("west", armoury);
+  arena2->connect("east", darkRoom2);     darkRoom2->connect("west", arena2);
+  darkRoom2->connect("east", arena3);     arena3->connect("west", darkRoom2);
+  arena3->connect("east", winnerRoom);    winnerRoom->connect("west", arena3);
+
+  // ---- Locks ----
+  courtyard->lock();   // the Gate: cut through it with the sword
+  winnerRoom->lock();  // golden door: needs the Old Man's key
+
+  // ---- NPCs ----
   gate->addNpc(std::make_unique<Villager>(
       "Old Man", "The old man who sent you to the tower.",
-      "Three duelists hold the tower. Each one has a weakness.",
+      "Three duelists hold the tower. Each one has a weakness. Good luck.",
+      std::make_unique<Key>("key", "A golden key, warm in your hand.")));
+  courtyard->addNpc(std::make_unique<Villager>(
+      "Villager", "A nervous villager clutching a satchel.",
+      "Take this. You'll need it more than I do.",
       std::make_unique<Potion>("potion", "A small red healing potion.", 15)));
-  armory->addItem(std::make_unique<Weapon>("hammer", "A heavy iron hammer.", 10,
-                                           DamageType::Blunt));
-  library->addItem(std::make_unique<Key>("key", "A rusty iron key."));
 
+  // ---- Items ----
+  gate->addItem(std::make_unique<Torch>("torch", "A burning torch."));
+  armoury->addItem(std::make_unique<Weapon>(
+      "hammer", "A heavy iron hammer.", 10, DamageType::Blunt));
+  darkRoom2->addItem(std::make_unique<Weapon>(
+      "fireblade", "A blade wreathed in flame.", 12, DamageType::Fire));
+
+  // ---- Player start: already holding the sword ----
+  player.getInventory().add(std::make_unique<Weapon>(
+      "sword", "Your trusty sword.", 8, DamageType::Slash));
   player.moveTo(gate);
 }
 
@@ -130,7 +166,7 @@ void Game::showIntro() {
 
 )ART"
       << "Three duelists have seized the tower, and the kingdom is falling.\n"
-      << "An old man presses a sword and a worn necklace into your hands.\n"
+      << "An old man presses a sword and a golden key into your hands.\n"
       << "\"For luck,\" he says. \"Defeat all three, and save us.\"\n\n"
       << "Press Enter to continue...";
 
