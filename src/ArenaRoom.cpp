@@ -25,3 +25,4 @@ void ArenaRoom::onEnter(Game& game) {
 bool ArenaRoom::isDefeated() const {
   return duelist == nullptr || duelist->isDefeated();
 }
+
