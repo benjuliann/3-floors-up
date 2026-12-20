@@ -1,5 +1,4 @@
-# CPSC2720 Major Project: Text Based Adventure Game
-Last Updated: 2025-10-10 by Nicole Wilson [n.wilson@uleth.ca]
+# CPSC2720 Final Project Submission: 3 Floors Down
 
 ## Design Phase:
 ### James Baes
