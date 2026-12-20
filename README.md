@@ -1,5 +1,14 @@
 # CPSC2720 Final Project Submission: 3 Floors Down
 
+## How to Run:
+* green Code button > Codespaces > Create codespace on main
+* make
+* ./play_game
+
+## Tips:
+* 'help' for instructions
+* look, go, take, use are crucial
+  
 ## Design Phase:
 ### James Baes
 * Worked with Benjamin to create the Class Diagram for game World. (Types of rooms, and their attributes, methods and descriptions).
