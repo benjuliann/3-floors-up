@@ -53,6 +53,8 @@ Last Updated: 2025-10-10 by Nicole Wilson [n.wilson@uleth.ca]
 * Added weapon equipping through the Use command, tracking of the player's previous room, and duelist HP display.
 * Made drinking a potion heal the player, and made NPC names case-insensitive.
 * Refactored Duel and Game names to match the class diagram and fixed cpplint errors on the Duel constructor.
+* Hooked duels into Game so other commands are blocked during a duel and losing ends the game.
+* Added unit tests for duels, fighters, and combat flow (TestDuel, TestFighters, and TestCombatFlow).
 
 ### Talal Habib
 * Updated the Take and Drop commands to move items between the room and the player's inventory, print a message if
