@@ -47,7 +47,14 @@ Last Updated: 2025-10-10 by Nicole Wilson [n.wilson@uleth.ca]
 * c
 
 ### Hayden Davac
-* c
+* Added the Duel class for turn based fights (you hit, then the duelist hits back), plus unit tests for it in TestDuel
+* Made using a weapon equip it so you fight with it in duels, added getHp to Duelist so the HP can be shown, and made the player remember the previous room so flee can go back
+* Made ArenaRoom start a duel when you walk in, added the Arena with Lettuce, and hooked duels into Game (startDuel, checkDuel, blocking other commands during a duel, losing a duel ends the game)
+* Added attack and flee commands for duels, later merged with Talal's Attack and Flee
+* Made drinking a potion heal you, and made NPC names ignore upper/lower case
+* Renamed some Duel and Game stuff to match the class diagram and fixed a cpplint warning on the Duel constructor
+* Wrote unit tests for the fighters and weapons (TestFighters) and the combat flow (TestCombatFlow)
+* Merged dev/talal into feature/combat, and merged feature/combat into main
 
 ### Talal Habib
 * c
