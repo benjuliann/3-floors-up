@@ -1,4 +1,4 @@
-# CPSC2720 Final Project Submission: 3 Floors Down
+# CPSC2720 Final Project Submission: 3 Floors Up
 
 ## How to Run:
 * green Code button > Codespaces > Create codespace on main
