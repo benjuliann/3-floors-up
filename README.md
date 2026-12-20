@@ -103,3 +103,13 @@ Certain assumptions have been made:
 * All project source files for the project are named <code>*.cpp</code>.
   * Any needed source files that correspond to header files are found in <code>src/</code>.
   * There is a <code>main.cpp</code> found in <code>src/project/</code>.
+
+## Path if you cannot wait
+* Enter
+* talk old man, take torch, use sword, go north
+* talk villager, go up
+* use sword, attack, attack, go east
+* use torch, take hammer, go east
+* use hammer, attack, attack, go east
+* use torch, take fireblade, go east
+* use fireblade, attack, attack, use key, go east
